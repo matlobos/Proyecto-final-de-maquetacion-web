@@ -1,0 +1,315 @@
+/* Normalizacion */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'inconsolata', monospace;
+    list-style: none;
+    text-decoration: none;
+    color: white;
+}
+
+body {
+    background-color: black;
+    /*pendiente a cambiar*/
+}
+
+header {
+    position: fixed;
+    /*Esto hace que el header se quede fijo en la parte superior al hacer scroll*/
+    width: 100%;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    /* Asegura que el header esté por encima de otros elementos */
+    display: flex;
+    /* Flexbox para alinear los elementos del header en linea */
+    align-items: center;
+    /* Centra verticalmente los elementos */
+    padding: 15px 10%;
+    justify-content: space-between;
+    border-bottom: 2px solid white;
+    background-color: transparent;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    /* Este es el grosor de la fuente */
+    color: white;
+    cursor: pointer;
+}
+
+.navbar {
+    display: flex;
+    margin-left: 50px; /* Espacio entre el logo y los enlaces */
+    /* gap: 20px; Espacio entre los enlaces*/
+}
+
+.navbar a {
+    margin: 0 15px;
+    /* Espacio entre los enlaces    */
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    /* Línea inferior transparente por defecto */
+    transition: all 0.5s ease;
+    /* Transición suave para el efecto hover*/
+     white-space: nowrap; /* mantiene todo en una sola línea */
+}
+
+.navbar a:hover {
+    border-bottom: 2px solid white;
+    /* Línea inferior blanca al hacer hover */
+    color: rgb(184, 184, 151);
+    /* Cambia el color del texto al hacer hover */
+}
+
+#menu-icon {
+    font-size: 35px;
+    z-index: 101;
+    /* Asegura que el icono esté por encima de otros elementos */
+    cursor: pointer;
+    /* Cambia el cursor al pasar sobre el icono */
+    display: none;
+    /* Oculto por defecto, se mostrará en pantallas pequeñas */
+}
+
+#menu-toggle {
+    display: none;
+    /* Oculto por defecto, se mostrará en pantallas pequeñas */
+}
+
+.menu-icon.action {
+    display: none;
+    /* Oculta el icono cuando el menú está activo */
+}
+
+.hero {
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    /* Asegura que la sección hero ocupe al menos la altura completa de la ventana */
+    background: linear-gradient(245deg, #31494e 0%, #385e70 25%, #131313 75%);
+    position: relative;
+    /* Para que sea relativo a su contenedor */
+    display: grid;
+    /* Usamos grid para dividir en dos columnas */
+    grid-template-columns: 1fr 1fr;
+    /* Dos columnas de igual tamaño */
+    align-items: center;
+    /* Centra verticalmente el contenido */
+    gap: 2rem;
+    /* Espacio entre las columnas */
+}
+
+section {
+    padding: 0 10%;
+    /* Espacio a los lados */
+}
+
+.hero h5 {
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: roboto, monospace;
+    font-size: 50px;
+    line-height: 1;
+    margin: 0 0 30px;
+}
+
+.hero h4 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 80%;
+    line-height: 1.9;
+    margin-bottom: 40px;
+}
+
+.hero img {
+    width: 350px;
+    height: auto;
+    /* Mantiene la proporción de la imagen */
+    margin: 10% 0 0 10%;
+    /* Espacio arriba y a la izquierda */
+    transition: all 0.5s linear;
+    /* Transición suave para el efecto hover */
+}
+
+.hero img:hover {
+    transform: scale(1.1);
+    /* Aumenta el tamaño de la imagen al hacer hover */
+}
+
+.hero-text a {
+    display: inline-block;
+    /* Permite aplicar padding y margin */
+    /* background-color: #4d4d4d; */
+    border: 1px solid white;
+    padding: 10px 30px;
+    line-height: 1.4;
+    /* Altura de línea para mejorar la legibilidad */
+    font-size: 14px;
+    font-weight: 500;
+    /* Grosor de la fuente */
+    border-radius: 50px;
+    text-transform: uppercase;
+    /* Convierte el texto a mayúsculas */
+    transition: all 0.5s ease;
+}
+
+.hero-text a:hover {
+    background-color: transparent;
+    /* Cambia el fondo al hacer hover */
+    border: 1px solid white;
+    /* Añade un borde blanco al hacer hover */
+    translate: 8px;
+}
+
+.hero-text a.Portafolio {
+    background-color: transparent;
+    border: 1px solid white;
+    margin-left: 20px;
+}
+
+.hero-text a.Portafolio i {
+    vertical-align: middle;
+    /* Alinea el icono con el texto */
+    ;
+    margin-right: 5px;
+    /* Espacio entre el icono y el texto */
+}
+
+.icons {
+position: absolute;
+top: 50vh;
+padding: 0 3%;
+transform: translateY(-50%);
+}
+
+.icons i {
+    display: block;
+    font-size: 30px;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.icons i:hover {
+    color: rgb(184, 184, 151);
+    transform: translateY(-5px);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 6%;
+    right: 3%;
+}
+
+.scroll-down i {
+   display: block;
+   padding: 12px;
+   font-size: 40px;
+   background-color: #21383d;
+   border-radius: 30px;
+   transition: all 0.3s ease;
+}
+
+.scroll-down i:hover {
+    transform: translateY(-5px);
+}   
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    
+    .seccion {
+        padding: 0 3%;
+        transition: 0.2s;
+    }
+    .hero-text{
+        padding-top: 0;
+    }
+
+    .hero-img{
+        text-align: center;
+    }
+    .hero-img img{
+        width: 80%;
+        margin: 10% 0 0 10%;
+    }
+
+    .hero-text p{
+        font-size: 70%;
+
+    }
+    .icons{
+        display: none;
+    }
+
+    .scroll-down{
+        display: none;
+    }
+    
+}
+
+@media (max-width: 794px) {
+
+    .menu-icon.action {
+        display: block;
+    }
+    #menu-icon {
+        display: block;
+    }
+    .hero-text{
+        text-align: center;
+        padding-top: 25%;
+    }
+
+    .hero-img img{
+        margin: 0;
+        }
+
+    .hero{
+        height: 100%;
+        gap: 1rem  ;
+        grid-template-columns: 1fr;
+    }
+
+    .navbar{
+        position: absolute;
+        top: 100%;
+        right: -100%; 
+        /* Oculto por defecto */   
+        width: 200px;
+        height: 180px;
+        background-color: #021719ef;
+         display: flex;
+        flex-direction: column;
+        align-items: center;
+         padding: 10px 20px;
+         transition: all 0.5s ease-out;
+ 
+    }
+
+    .navbar a{
+        display: block; 
+        /* Hace que los enlaces ocupen toda la línea */
+        margin: 5px 0;
+        /* Espacio entre los enlaces    */
+    
+    }
+
+    #menu-toggle:checked + .menu-icon.action + ul{ 
+        /* Selector para mostrar el menú cuando el checkbox está marcado */
+        right: 0; /* Muestra el menú */
+    }
+    
+}
